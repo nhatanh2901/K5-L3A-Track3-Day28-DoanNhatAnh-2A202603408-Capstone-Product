@@ -1,0 +1,12 @@
+{
+  "same_manifest": true,
+  "paired": {
+    "both_pass": 15,
+    "both_fail": 19,
+    "fixed": 6,
+    "broken": 0
+  },
+  "mcnemar_p": 0.03125,
+  "delta_pass_hat_k": 0.15,
+  "regressed_cases": []
+}

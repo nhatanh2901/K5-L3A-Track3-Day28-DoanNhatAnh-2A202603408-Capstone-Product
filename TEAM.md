@@ -4,7 +4,7 @@
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`): DNA-2A202603408
 - MSHV gốc do học viên xác nhận: **2A202603408**.
 - MSHV dạng số cho CLI: **2202603408**, chỉ bỏ chữ A để tương thích bộ đọc của lab; không thay đổi mã học viên gốc.
-- Hình thức: một người làm toàn bộ P1–P5 theo yêu cầu của học viên. Bộ kiểm tra gốc yêu cầu ≥ 3 thành viên; không tạo thành viên giả để vượt kiểm tra.
+- Hình thức: bài cá nhân; Đoàn Nhật Anh đảm nhiệm toàn bộ P1–P5.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |

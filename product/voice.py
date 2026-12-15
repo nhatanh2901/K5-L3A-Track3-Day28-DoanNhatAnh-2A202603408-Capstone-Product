@@ -12,28 +12,27 @@ _WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
 def parse(transcript: str) -> dict:
     """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
     out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
-    m = _WRITTEN.search(transcript)
-    if m:
-        out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
-        return out
-    low = transcript.lower()
-    pos = low.find("đê hát")
-    if pos >= 0:
-        tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
+    # Process mentions in order: a correction later in the call replaces the first ID.
+    for mention in re.finditer(r'\bdh[\s\-]?\d{3}\b|đê hát', transcript, re.I):
+        out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
+        m = _WRITTEN.fullmatch(mention.group())
+        if m:
+            out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=mention.group(), ask_back=False)
+            continue
         digits: list[str] = []
-        used: list[str] = []
-        for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
-                used.append(tok)
-                continue
+        end = mention.end()
+        for token in re.finditer(r'[^\s,.!?]+', transcript[mention.end():]):
+            tok = token.group().lower()
             if tok in WORD2DIGIT:
                 digits.append(WORD2DIGIT[tok])
-                used.append(tok)
+            elif tok in FILLERS:
+                continue
             else:
                 break
+            end = mention.end() + token.end()
             if len(digits) == 3:
                 break
-        if digits:
-            span = transcript[pos:pos + len("đê hát ") + len(" ".join(used))]
+        if len(digits) == 3:
+            span = transcript[mention.start():end]
             out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=span, ask_back=False)
     return out

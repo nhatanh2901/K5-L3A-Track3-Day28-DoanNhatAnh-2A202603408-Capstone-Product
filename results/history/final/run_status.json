@@ -1,0 +1,26 @@
+{
+  "team": "DNA-2A202603408",
+  "manifest_sha256": "3451f58ad4b684736ca4c72ad5f404b76629dd49fcc04ca3796881ec41f6d677",
+  "manifest_frozen": "3451f58ad4b684736ca4c72ad5f404b76629dd49fcc04ca3796881ec41f6d677",
+  "steps": {
+    "CP1 contracts": "ok",
+    "CP2 full chain": "ok",
+    "CP3 attribution": "ok",
+    "CP4 compare": "ok",
+    "CP5 readiness": "ok"
+  },
+  "code_sha256": {
+    "__init__.py": "0e1448b337600c1eb02bea2898aefdfcf32f60c56456be637cbe3d7e7446c919",
+    "attribution.py": "0a4ce4625eb96138d685a791306ad8cbedf56e0523acd162efd53f646df0a32c",
+    "compare.py": "43e09ad0e17379629e4481bbf80991f4b43d7b800c6aecc843e86022042bb179",
+    "contracts.py": "4e3363ad39665f8a46fad5de3ac1bfe6f9f42db19e35d8539a20df21951d3be5",
+    "full_chain.py": "ebd42350d43504de5a8b9ac693a37ad5fffc18bfaf1a0e24245e98760ec574b1",
+    "readiness.py": "96df3f0948eb3277f4050a257a1dcc1af304a8f7b72bf91cb61431204cae5433",
+    "act.py": "a9255ad81b71c12b96886185ef2e6808fd56aa371d93806c35303bae22cc4bb9",
+    "decide.py": "ea3c9b602e5beea6d6a7caa04708702cd6fa68bd15c646b53f4e8809d2929fbd",
+    "knowledge.py": "7110bc393416280baef98fb0cbdca91dfc3cb9e0b3f16a73c078890f774a4a40",
+    "memory.py": "1b036cf47c51ffe09e6965b8bf3ffeb7557495ea60efe56e086937d99e82298d",
+    "receipt.py": "5416d0fbcf1f37542c1994708aa7d7baa38ac835a688928e87cb567bd0616009",
+    "voice.py": "7397df0414ca146ea3e607871100fafb68667438d3f92d9d3ac10798bb7d74f1"
+  }
+}
